@@ -1,16 +1,17 @@
 export const profile = {
-  name: "Rahul",
-  role: "Frontend Developer",
-  experience: "3+ years",
-  tagline: "Frontend Developer building high-performance SaaS, ecommerce and B2B applications",
-  bio: "Frontend Developer with 3+ years of experience building high-performance SaaS, ecommerce and B2B web applications using React.js, Next.js and TypeScript. Specialized in Server-Side Rendering (SSR), performance optimization, scalable component architecture and efficient state management.",
+  name: "Rahul Arora",
+  role: "Full Stack Developer",
+  experience: "4+ years",
+  currentCompany: "MatAll",
+  tagline:
+    "Building fast, reliable web & mobile experiences for SaaS, B2B platforms, and modern brands.",
+  bio: "Full Stack Developer with 4+ years of experience shipping SaaS, ecommerce, B2B, and client websites using React.js, Next.js, and TypeScript. Currently building vendor, rider, and B2B web and mobile apps at MatAll in Gurugram.",
   email: "rayrayc786@gmail.com",
   phone: "+91 9041297701",
-  location: "Mohali,Punjab, India",
+  location: "Gurugram, India",
   social: {
     github: "https://github.com/rayrayc786",
     linkedin: "https://linkedin.com/in/rahularora786",
     portfolio: "https://rahularora.online",
   },
-  avatar: "/rahul-avatar.png",
 }

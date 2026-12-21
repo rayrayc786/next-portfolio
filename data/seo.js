@@ -1,57 +1,61 @@
 export const seo = {
   home: {
-    title: "Rahul | Frontend Developer | React & Next.js",
+    title: "Rahul Arora | Full Stack Developer | React & Next.js",
     description:
-      "Frontend Developer with 3+ years experience building SaaS, ecommerce and scalable web applications using React.js and Next.js.",
+      "Full Stack Developer with 4+ years experience building SaaS, B2B, ecommerce and client web applications using React.js and Next.js.",
     keywords:
-      "Rahul Frontend Developer, React Developer, Next.js Developer, JavaScript Developer",
+      "Rahul Arora, Full Stack Developer, React Developer, Next.js Developer, JavaScript Developer",
   },
 
   about: {
-    title: "About Rahul | Frontend Developer",
+    title: "About Rahul Arora | Full Stack Developer",
     description:
-      "Learn more about Rahul, a Frontend Developer specializing in React.js, Next.js, TypeScript and performance optimization.",
+      "Learn more about Rahul Arora, a Full Stack Developer specializing in React.js, Next.js, TypeScript and scalable web applications.",
     keywords:
-      "About Rahul Developer, React Developer Profile, Next.js Developer",
+      "About Rahul Arora, Full Stack Developer Profile, Next.js Developer",
   },
 
   experience: {
-    title: "Rahul Work Experience | Frontend Developer",
+    title: "Work Experience | Rahul Arora",
     description:
-      "Professional work experience of Rahul as a Frontend Developer working on SaaS, ecommerce and enterprise applications.",
+      "Professional work experience of Rahul Arora at MatAll, Alpha IT & Managed Services, and Sourcefuse Technologies.",
     keywords:
-      "Frontend Developer Experience, React Developer Experience, Next.js Developer",
+      "Full Stack Developer Experience, React Developer Experience, Next.js Developer",
   },
 
   projects: {
-    title: "Rahul Projects | React & Next.js Applications",
+    title: "Projects | Rahul Arora",
     description:
-      "Explore projects built by Rahul including ecommerce platforms, SaaS dashboards and scalable web applications.",
+      "Explore live websites, B2B platforms, and SaaS applications built by Rahul Arora.",
     keywords:
-      "React Projects, Next.js Projects, Rahul Portfolio Projects",
+      "React Projects, Next.js Projects, Rahul Arora Portfolio Projects",
+  },
+
+  resume: {
+    title: "Resume | Rahul Arora",
+    description:
+      "Printable resume of Rahul Arora — Full Stack Developer with 4+ years of experience.",
+    keywords: "Rahul Arora Resume, Full Stack Developer CV",
   },
 
   blogs: {
-    title: "Rahul Blog | Frontend Development Articles",
+    title: "Blog | Rahul Arora",
     description:
-      "Technical articles on React, Next.js, performance optimization and modern frontend development.",
-    keywords:
-      "Frontend Blog, React Blog, Next.js Articles",
+      "Technical articles on React, Next.js, performance optimization and modern full-stack web development.",
+    keywords: "Full Stack Blog, React Blog, Next.js Articles",
   },
 
   education: {
-    title: "Rahul Education | Computer Science",
+    title: "Education | Rahul Arora",
     description:
-      "Educational background of Rahul including Master's degree in Computer Science from GNDU Amritsar.",
-    keywords:
-      "Rahul Education, Computer Science Degree",
+      "Educational background of Rahul Arora including Master's degree in Computer Science from GNDU Amritsar.",
+    keywords: "Rahul Arora Education, Computer Science Degree",
   },
 
   contact: {
-    title: "Contact Rahul | Frontend Developer",
+    title: "Contact | Rahul Arora",
     description:
-      "Get in touch with Rahul for frontend development opportunities, collaborations or freelance projects.",
-    keywords:
-      "Hire Frontend Developer, Contact Rahul",
+      "Get in touch with Rahul Arora for full-stack development opportunities, collaborations or freelance projects.",
+    keywords: "Hire Full Stack Developer, Contact Rahul Arora",
   },
 }

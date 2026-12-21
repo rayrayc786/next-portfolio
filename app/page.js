@@ -4,476 +4,411 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import {
   ArrowRight,
+  Briefcase,
+  Check,
+  Copy,
+  FileText,
   Github,
+  GraduationCap,
   Linkedin,
-  Twitter,
-  Code2,
-  ExternalLink,
-  Calendar,
-  Clock,
   Mail,
   MapPin,
   Phone,
 } from "lucide-react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import ParticlesBackground from "@/components/particles-background"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { SectionHeading } from "@/components/section-heading"
+import { ProjectCard } from "@/components/project-card"
 import { profile } from "@/data/profile"
+import { experience } from "@/data/experience"
 import { projects } from "@/data/projects"
-import { blogs } from "@/data/blogs"
+import { skills } from "@/data/skills"
+import { education } from "@/data/education"
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-}
-
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.45 },
 }
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3)
-  const recentBlogs = blogs.slice(0, 3)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  // Highlight the 6 strongest live projects with screenshots on the homepage
+  const showcaseProjects = projects.filter((p) => p.image).slice(0, 6)
+  const liveCount = projects.filter((p) => p.liveUrl).length
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {}
+  }
 
   return (
     <>
       <Navigation />
-      <main>
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-          <ParticlesBackground />
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="relative pt-24 pb-14 md:pt-28 md:pb-16 overflow-hidden border-b border-border/60">
+          <div className="absolute inset-0 bg-subtle-grid opacity-45 pointer-events-none" aria-hidden="true" />
+          <div
+            className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_oklch,var(--primary)_18%,transparent),transparent)] pointer-events-none"
+            aria-hidden="true"
+          />
 
-          <div className="container mx-auto px-4 relative z-10">
+          <div className="container mx-auto px-4 max-w-6xl relative z-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl mx-auto text-center"
+              transition={{ duration: 0.5 }}
+              className="max-w-3xl"
             >
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-5xl md:text-7xl font-bold mb-6 text-balance"
-              >
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/85 backdrop-blur-sm px-3.5 py-1.5 text-xs font-medium text-muted-foreground mb-6 shadow-xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                Currently building at <span className="text-foreground font-semibold">{profile.currentCompany}</span> · Gurugram
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.08] mb-5">
                 {profile.name}
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-xl md:text-2xl text-muted-foreground mb-4"
-              >
-                {profile.role}
-              </motion.p>
+              <p className="text-xl md:text-2xl font-medium text-primary mb-4">
+                {profile.role} · {profile.experience} experience
+              </p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-base md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed"
-              >
-                {profile.tagline}
-              </motion.p>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-8">
+                {profile.bio}
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-              >
-                <Button asChild size="lg" className="group">
-                  <Link href="/projects">
+              <div className="flex flex-wrap gap-3 mb-8">
+                <Button asChild size="lg" className="rounded-xl">
+                  <a href="#projects">
                     View Projects
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-xl bg-background/80">
+                  <Link href="/resume">
+                    <FileText className="mr-2 h-4 w-4" />
+                    Resume / PDF
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/contact">Get in Touch</Link>
+                <Button asChild size="lg" variant="ghost" className="rounded-xl">
+                  <Link href="/contact">Contact Me</Link>
                 </Button>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 1 }}
-                className="flex gap-6 justify-center"
-              >
+              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+                >
+                  <Mail className="h-4 w-4" />
+                  {profile.email}
+                </a>
                 <a
                   href={profile.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="GitHub"
+                  className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
                 >
-                  <Github className="h-6 w-6" />
+                  <Github className="h-4 w-4" />
+                  GitHub
                 </a>
                 <a
                   href={profile.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="LinkedIn"
+                  className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
                 >
-                  <Linkedin className="h-6 w-6" />
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
                 </a>
-                {/* <a
-                  href={profile.social.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="Twitter"
+              </div>
+            </motion.div>
+
+            {/* Quick Summary Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4"
+            >
+              {[
+                { label: "Experience", value: "4+ Years" },
+                { label: "Projects Built", value: `${projects.length}+` },
+                { label: "Live Websites", value: `${liveCount}` },
+                { label: "Core Stack", value: "React · Next.js" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm px-5 py-4"
                 >
-                  <Twitter className="h-6 w-6" />
-                </a>
-                <a
-                  href={profile.social.codepen}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="CodePen"
-                >
-                  <Code2 className="h-6 w-6" />
-                </a> */}
-              </motion.div>
+                  <p className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+                </div>
+              ))}
             </motion.div>
           </div>
         </section>
 
-        {/* About Section */}
-        <section className="py-24 bg-muted/50">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={staggerContainer}
-              className="max-w-4xl mx-auto"
-            >
-              <motion.div variants={fadeInUp} className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-                <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-              </motion.div>
-
-              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground leading-relaxed text-center mb-12">
-                {profile.bio}
-              </motion.p>
-
-              <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="text-center hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="text-4xl font-bold text-primary mb-2">3+</div>
-                    <div className="text-sm text-muted-foreground">Years Experience</div>
-                  </CardContent>
-                </Card>
-                <Card className="text-center hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="text-4xl font-bold text-primary mb-2">20+</div>
-                    <div className="text-sm text-muted-foreground">Projects Completed</div>
-                  </CardContent>
-                </Card>
-                <Card className="text-center hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="text-4xl font-bold text-primary mb-2">15+</div>
-                    <div className="text-sm text-muted-foreground">Tech Stack</div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Featured Projects Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={staggerContainer}
-            >
-              <motion.div variants={fadeInUp} className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-                <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Here are some of my recent projects that showcase my skills and expertise
+        {/* Featured Projects */}
+        <section id="projects" className="py-20 md:py-24">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <motion.div {...fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  Selected Work
                 </p>
-              </motion.div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Featured Projects</h2>
+                <p className="text-muted-foreground mt-2 max-w-xl">
+                  A selection of production websites, B2B platforms, and web applications I&apos;ve built.
+                </p>
+              </div>
+              <Button asChild variant="outline" className="rounded-xl self-start md:self-auto shrink-0">
+                <Link href="/projects">
+                  View All {projects.length} Projects
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </motion.div>
 
-              <div class="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 mb-8">
-                {featuredProjects.map((project, index) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {showcaseProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                >
+                  <ProjectCard project={project} compact />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Experience Timeline */}
+        <section id="experience" className="py-20 md:py-24 bg-muted/40 border-y border-border/60">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <motion.div {...fadeInUp}>
+              <SectionHeading
+                eyebrow="Career"
+                subtitle="My professional journey building web and mobile products"
+                align="left"
+              >
+                Work Experience
+              </SectionHeading>
+            </motion.div>
+
+            <div className="relative pl-6 md:pl-8 border-l border-border space-y-8">
+              {experience.map((job, index) => {
+                const isCurrent = job.duration.toLowerCase().includes("present")
+                return (
                   <motion.div
-                    key={project.id}
-                    variants={fadeInUp}
-                    whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                    key={job.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                    className="relative"
                   >
-                    <Card className="h-full flex flex-col overflow-hidden group">
-                      <div className="relative h-48 overflow-hidden bg-muted">
-                        <img
-                          src={`/.jpg?height=200&width=400&query=${encodeURIComponent(project.image)}`}
-                          alt={project.title}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                      </div>
-                      <CardHeader>
-                        <CardTitle className="group-hover:text-primary transition-colors">{project.title}</CardTitle>
-                        <CardDescription>{project.description}</CardDescription>
-                      </CardHeader>
-                      <CardContent className="flex-1">
-                        <div className="flex flex-wrap gap-2">
-                          {project.technologies.slice(0, 3).map((tech) => (
-                            <Badge key={tech} variant="secondary">
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      </CardContent>
-                      <CardFooter className="gap-2">
-                        <Button asChild variant="outline" size="sm" className="flex-1 bg-transparent">
-                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Live Demo
-                          </a>
-                        </Button>
-                        <Button asChild variant="outline" size="sm" className="flex-1 bg-transparent">
-                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                            <Github className="h-4 w-4 mr-2" />
-                            Code
-                          </a>
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
+                    <span
+                      className={`absolute -left-[31px] md:-left-[39px] top-6 h-3.5 w-3.5 rounded-full border-2 border-background ${
+                        isCurrent ? "bg-emerald-500 ring-4 ring-emerald-500/20" : "bg-primary"
+                      }`}
+                    />
 
-              <motion.div variants={fadeInUp} className="text-center">
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/projects">
-                    View All Projects
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </motion.div>
+                    <div className="rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-md">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="text-lg font-semibold text-foreground">{job.role}</h3>
+                            {isCurrent && (
+                              <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20">
+                                Current
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-base font-medium text-primary flex items-center gap-1.5 mt-0.5">
+                            <Briefcase className="h-3.5 w-3.5" />
+                            {job.company}
+                          </p>
+                        </div>
+                        <div className="text-xs sm:text-right text-muted-foreground shrink-0 space-y-1">
+                          <p className="font-mono font-medium text-foreground/80">{job.duration}</p>
+                          <p className="flex sm:justify-end items-center gap-1">
+                            <MapPin className="h-3 w-3" />
+                            {job.location}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-muted-foreground mb-4">{job.description}</p>
+
+                      <ul className="space-y-1.5 mb-4">
+                        {job.achievements.slice(0, 3).map((item, i) => (
+                          <li key={i} className="text-sm text-muted-foreground flex gap-2">
+                            <span className="text-primary mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {job.technologies.map((tech) => (
+                          <Badge key={tech} variant="secondary" className="font-normal text-[11px]">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+
+            <motion.div {...fadeInUp} className="mt-8 pl-6 md:pl-8">
+              <Button asChild variant="outline" className="rounded-xl">
+                <Link href="/experience">
+                  Full Experience Details
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
             </motion.div>
           </div>
         </section>
 
-        {/* Recent Blogs Section */}
-        <section className="py-24 bg-muted/50">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={staggerContainer}
-            >
-              <motion.div variants={fadeInUp} className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Latest Blog Posts</h2>
-                <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Thoughts and insights on web development, design, and technology
+        {/* Skills & Education */}
+        <section className="py-20 md:py-24">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <motion.div {...fadeInUp} className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  Toolkit
                 </p>
+                <h2 className="text-2xl font-bold tracking-tight mb-6">Skills & Technologies</h2>
+
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                      Core Stack
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {skills.primary.map((skill) => (
+                        <Badge key={skill.name} className="px-3 py-1.5 text-sm font-medium rounded-lg">
+                          {skill.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                      Libraries, Tools & Practices
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {skills.secondary.map((skill) => (
+                        <Badge key={skill.name} variant="secondary" className="px-3 py-1.5 text-sm font-normal rounded-lg">
+                          {skill.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                {recentBlogs.map((blog) => (
-                  <motion.div key={blog.id} variants={fadeInUp} whileHover={{ y: -8, transition: { duration: 0.3 } }}>
-                    <Card className="h-full flex flex-col overflow-hidden group">
-                      <div className="relative h-48 overflow-hidden bg-muted">
-                        <img
-                          src={`/.jpg?height=200&width=400&query=${encodeURIComponent(blog.image)}`}
-                          alt={blog.title}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                        <Badge className="absolute top-4 left-4">{blog.category}</Badge>
+              <motion.div {...fadeInUp} className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  Academics
+                </p>
+                <h2 className="text-2xl font-bold tracking-tight mb-6">Education</h2>
+
+                <div className="space-y-6">
+                  {education.map((edu) => (
+                    <div key={edu.id} className="flex gap-4">
+                      <div className="mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
+                        <GraduationCap className="h-5 w-5" />
                       </div>
-                      <CardHeader>
-                        <CardTitle className="group-hover:text-primary transition-colors line-clamp-2">
-                          {blog.title}
-                        </CardTitle>
-                        <CardDescription className="line-clamp-2">{blog.excerpt}</CardDescription>
-                      </CardHeader>
-                      <CardContent className="flex-1">
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" />
-                            {new Date(blog.date).toLocaleDateString("en-US", {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            })}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Clock className="h-4 w-4" />
-                            {blog.readTime}
-                          </div>
-                        </div>
-                      </CardContent>
-                      <CardFooter>
-                        <Button asChild variant="ghost" size="sm" className="w-full group/btn">
-                          <Link href={`/blogs/${blog.slug}`}>
-                            Read More
-                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                          </Link>
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-
-              <motion.div variants={fadeInUp} className="text-center">
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/blogs">
-                    View All Posts
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                      <div>
+                        <h3 className="font-semibold text-foreground">{edu.degree}</h3>
+                        <p className="text-sm font-medium text-muted-foreground mt-0.5">
+                          {edu.institution} · <span className="font-mono text-xs">{edu.duration}</span>
+                        </p>
+                        <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                          {edu.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-4">
+        {/* Contact CTA */}
+        <section id="contact" className="pb-20 md:pb-24">
+          <div className="container mx-auto px-4 max-w-6xl">
             <motion.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={staggerContainer}
-              className="max-w-4xl mx-auto"
+              {...fadeInUp}
+              className="rounded-3xl border border-border bg-gradient-to-br from-primary/10 via-card to-card p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
             >
-              <motion.div variants={fadeInUp} className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-                <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-                <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Have a project in mind or want to collaborate? Feel free to reach out!
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  Get in Touch
                 </p>
-              </motion.div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <motion.div variants={fadeInUp}>
-                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardContent className="pt-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <Mail className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold mb-1">Email</h3>
-                          <a
-                            href={`mailto:${profile.email}`}
-                            className="text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            {profile.email}
-                          </a>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                <motion.div variants={fadeInUp}>
-                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardContent className="pt-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <Phone className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold mb-1">Phone</h3>
-                          <a
-                            href={`tel:${profile.phone}`}
-                            className="text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            {profile.phone}
-                          </a>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                <motion.div variants={fadeInUp}>
-                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardContent className="pt-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <MapPin className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold mb-1">Location</h3>
-                          <p className="text-muted-foreground">{profile.location}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                <motion.div variants={fadeInUp}>
-                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardContent className="pt-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <Code2 className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold mb-2">Social Media</h3>
-                          <div className="flex gap-3">
-                            <a
-                              href={profile.social.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-muted-foreground hover:text-primary transition-colors"
-                              aria-label="GitHub"
-                            >
-                              <Github className="h-5 w-5" />
-                            </a>
-                            <a
-                              href={profile.social.linkedin}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-muted-foreground hover:text-primary transition-colors"
-                              aria-label="LinkedIn"
-                            >
-                              <Linkedin className="h-5 w-5" />
-                            </a>
-                            {/* <a
-                              href={profile.social.twitter}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-muted-foreground hover:text-primary transition-colors"
-                              aria-label="Twitter"
-                            >
-                              <Twitter className="h-5 w-5" />
-                            </a> */}
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+                  Let&apos;s build something great together.
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  Open to connecting about web applications, full-stack engineering, freelance websites, or collaborations.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 mt-5 text-sm text-muted-foreground">
+                  <a href={`tel:${profile.phone}`} className="inline-flex items-center gap-1.5 hover:text-foreground">
+                    <Phone className="h-4 w-4" />
+                    {profile.phone}
+                  </a>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4" />
+                    {profile.location}
+                  </span>
+                </div>
               </div>
 
-              <motion.div variants={fadeInUp} className="mt-8 text-center">
-                <Button asChild size="lg">
-                  <Link href="/contact">
-                    Send Message
-                    <ArrowRight className="ml-2 h-4 w-4" />
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Button asChild size="lg" className="rounded-xl">
+                  <a href={`mailto:${profile.email}`}>
+                    <Mail className="mr-2 h-4 w-4" />
+                    Email Me
+                  </a>
+                </Button>
+                <Button variant="outline" size="lg" onClick={copyEmail} className="rounded-xl bg-background/80">
+                  {copiedEmail ? (
+                    <>
+                      <Check className="mr-2 h-4 w-4 text-emerald-500" />
+                      Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="mr-2 h-4 w-4" />
+                      Copy Email
+                    </>
+                  )}
+                </Button>
+                <Button asChild variant="outline" size="lg" className="rounded-xl bg-background/80">
+                  <Link href="/resume">
+                    <FileText className="mr-2 h-4 w-4" />
+                    Resume
                   </Link>
                 </Button>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
         </section>

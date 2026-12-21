@@ -1,139 +1,96 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
-import Image from "next/image"
-import { ExternalLink, Github } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { SectionHeading } from "@/components/section-heading"
+import { ProjectCard } from "@/components/project-card"
 import { projects } from "@/data/projects"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+const filters = [
+  { id: "all", label: "All Projects" },
+  { id: "featured", label: "Featured" },
+  { id: "live", label: "Live Websites" },
+  { id: "platforms", label: "B2B & Apps" },
+]
+
+function matchesFilter(project, filterId) {
+  if (filterId === "all") return true
+  if (filterId === "featured") return project.featured
+  if (filterId === "live") return Boolean(project.liveUrl)
+  if (filterId === "platforms") {
+    const cat = (project.category || "").toLowerCase()
+    return cat.includes("b2b") || cat.includes("saas") || cat.includes("app") || cat.includes("commerce") || cat.includes("platform")
+  }
+  return true
+}
 
 export default function ProjectsPage() {
-  const featuredProjects = projects.filter((p) => p.featured)
-  const otherProjects = projects.filter((p) => !p.featured)
+  const [activeFilter, setActiveFilter] = useState("all")
+
+  const filtered = projects.filter((p) => matchesFilter(p, activeFilter))
 
   return (
     <>
       <Navigation />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <SectionHeading subtitle="Showcasing my best work">Featured Projects</SectionHeading>
+      <main className="flex-1 pt-28 pb-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+            <SectionHeading
+              eyebrow="Portfolio"
+              subtitle="Live websites, web applications, and B2B platforms I've built"
+            >
+              Projects
+            </SectionHeading>
           </motion.div>
 
-          {/* Featured Projects */}
-          <div className="max-w-6xl mx-auto mb-16">
-            <div className="grid md:grid-cols-2 gap-8">
-              {featuredProjects.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+          {/* Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {filters.map((filter) => {
+              const count = projects.filter((p) => matchesFilter(p, filter.id)).length
+              const active = activeFilter === filter.id
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all border",
+                    active
+                      ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40",
+                  )}
                 >
-                  <Card className="group hover:shadow-xl transition-all duration-300 overflow-hidden h-full flex flex-col">
-                    <div className="relative h-48 overflow-hidden">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <CardHeader>
-                      <CardTitle>{project.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <p className="text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <Badge key={tech} variant="secondary">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                    <CardFooter className="gap-2">
-                      <Button variant="outline" size="sm" asChild className="flex-1 bg-transparent">
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="mr-2 h-4 w-4" />
-                          Live Demo
-                        </a>
-                      </Button>
-                      <Button variant="outline" size="sm" asChild className="flex-1 bg-transparent">
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="mr-2 h-4 w-4" />
-                          Code
-                        </a>
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+                  <span>{filter.label}</span>
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-0.5 text-[11px] font-mono leading-none",
+                      active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground",
+                    )}
+                  >
+                    {count}
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
-          {/* Other Projects */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-6xl mx-auto"
-          >
-            <h3 className="text-2xl font-bold mb-8 text-center">More Projects</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              {otherProjects.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
-                  <Card className="hover:shadow-lg transition-shadow h-full flex flex-col">
-                    <div className="relative h-40 overflow-hidden">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <CardHeader>
-                      <CardTitle className="text-lg">{project.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <p className="text-sm text-muted-foreground mb-3">{project.description}</p>
-                      <div className="flex flex-wrap gap-1">
-                        {project.technologies.slice(0, 3).map((tech) => (
-                          <Badge key={tech} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                    <CardFooter className="gap-2">
-                      <Button variant="ghost" size="sm" asChild>
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      </Button>
-                      <Button variant="ghost" size="sm" asChild>
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="h-4 w-4" />
-                        </a>
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((project, index) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.25) }}
+              >
+                <ProjectCard project={project} />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </main>
       <Footer />

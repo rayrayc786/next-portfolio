@@ -2,36 +2,37 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 export const metadata = {
-  title: "Rahul Arora | Frontend Developer",
+  title: "Rahul Arora | Full Stack Developer",
   description:
-    "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies. Building beautiful, performant web applications.",
-  keywords: "Frontend Developer, React Developer, Next.js, JavaScript, Web Development, UI/UX",
+    "Full Stack Developer with 4+ years of experience building SaaS, B2B, ecommerce, and client web applications using React, Next.js, and TypeScript.",
+  keywords: "Rahul Arora, Full Stack Developer, React Developer, Next.js, TypeScript, Web Development",
   authors: [{ name: "Rahul Arora" }],
   creator: "Rahul Arora",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rahularora.dev",
-    title: "Rahul Arora | Frontend Developer",
-    description: "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies.",
+    url: "https://rahularora.online",
+    title: "Rahul Arora | Full Stack Developer",
+    description:
+      "Portfolio and resume of Rahul Arora — building high-performance SaaS, B2B, and client web applications.",
     siteName: "Rahul Arora Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Arora | Frontend Developer",
-    description: "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies.",
+    title: "Rahul Arora | Full Stack Developer",
+    description:
+      "Portfolio and resume of Rahul Arora — building high-performance SaaS, B2B, and client web applications.",
   },
-    generator: 'v0.app'
 }
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#6495ed" },
-    { media: "(prefers-color-scheme: dark)", color: "#3a5ba0" },
+    { media: "(prefers-color-scheme: light)", color: "#f9fafb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -39,8 +40,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased min-h-screen flex flex-col">
         {children}
         <Analytics />
       </body>
