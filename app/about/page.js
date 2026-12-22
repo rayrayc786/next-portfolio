@@ -78,7 +78,7 @@ export default function AboutPage() {
             <div className="space-y-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
-                  Core Stack
+                  Frontend
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {skills.primary.map((skill) => (
@@ -90,7 +90,19 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
-                  Libraries, Tools & Practices
+                  Backend &amp; Databases
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {skills.backend.map((skill) => (
+                    <Badge key={skill.name} variant="outline" className="px-3 py-1.5 text-sm font-medium rounded-lg border-primary/30 text-foreground">
+                      {skill.name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
+                  Libraries, Tools &amp; Practices
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {skills.secondary.map((skill) => (

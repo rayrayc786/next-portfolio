@@ -144,7 +144,7 @@ export default function HomePage() {
                 { label: "Experience", value: "4+ Years" },
                 { label: "Projects Built", value: "50+" },
                 { label: "Live Websites", value: `${liveCount}` },
-                { label: "Core Stack", value: "React · Next.js" },
+                { label: "Core Stack", value: "React · Next · Node" },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -299,7 +299,7 @@ export default function HomePage() {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-                      Core Stack
+                      Frontend
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {skills.primary.map((skill) => (
@@ -311,7 +311,19 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-                      Libraries, Tools & Practices
+                      Backend &amp; Databases
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {skills.backend.map((skill) => (
+                        <Badge key={skill.name} variant="outline" className="px-3 py-1.5 text-sm font-medium rounded-lg border-primary/30 text-foreground">
+                          {skill.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                      Libraries, Tools &amp; Practices
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {skills.secondary.map((skill) => (

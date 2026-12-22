@@ -156,11 +156,15 @@ export default function ResumePage() {
             </h2>
             <div className="space-y-1.5 text-sm text-muted-foreground print:text-neutral-800">
               <p>
-                <span className="font-semibold text-foreground print:text-black">Core:</span>{" "}
+                <span className="font-semibold text-foreground print:text-black">Frontend:</span>{" "}
                 {skills.primary.map((s) => s.name).join(", ")}
               </p>
               <p>
-                <span className="font-semibold text-foreground print:text-black">Libraries & Tools:</span>{" "}
+                <span className="font-semibold text-foreground print:text-black">Backend &amp; Databases:</span>{" "}
+                {skills.backend.map((s) => s.name).join(", ")}
+              </p>
+              <p>
+                <span className="font-semibold text-foreground print:text-black">Libraries &amp; Tools:</span>{" "}
                 {skills.secondary.map((s) => s.name).join(", ")}
               </p>
             </div>
