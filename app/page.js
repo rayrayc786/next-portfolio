@@ -142,7 +142,7 @@ export default function HomePage() {
             >
               {[
                 { label: "Experience", value: "4+ Years" },
-                { label: "Projects Built", value: `${projects.length}+` },
+                { label: "Projects Built", value: "50+" },
                 { label: "Live Websites", value: `${liveCount}` },
                 { label: "Core Stack", value: "React · Next.js" },
               ].map((stat) => (
